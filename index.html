@@ -46,7 +46,7 @@ nav a:hover{color:#fff}
 .hero p{max-width:30em;font-size:19px;color:var(--mid);margin:28px 0 36px;position:relative}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap;position:relative}
 .strip{border-block:1px solid var(--g2);background:var(--g1)}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-block:22px}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-block:22px}
 .strip b{display:block;font-weight:600}.strip span{color:var(--mut);font-size:14px}
 section{padding:96px 0}
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
@@ -178,7 +178,6 @@ footer{border-color:#ead6df;color:#987f8b}
 <div class="row"><a class="btn" href="#loja">Explorar a coleção</a><a class="btn ghost" href="#loja">Encontrar o meu tom</a></div></div>
 </div></div>
 <div class="strip"><div class="wrap">
-<div><b>Envio grátis desde 120 €</b><span>Portugal e Espanha, 24–72 h</span></div>
 <div><b>100% cabelo humano</b><span>Cutícula alinhada</span></div>
 <div><b>Troca em 30 dias</b><span>Cabelo por aplicar</span></div>
 <div><b>Pagamento seguro</b><span>MB Way, multibanco, transferência bancária</span></div>
@@ -221,7 +220,6 @@ footer{border-color:#ead6df;color:#987f8b}
 <div id="ov"></div>
 <aside id="dr" aria-label="Carrinho" aria-hidden="true">
 <div class="dh"><h3>Carrinho</h3><button class="x" id="close" aria-label="Fechar">×</button></div>
-<div class="ship" id="shipmsg"></div><div class="bar"><i id="bar"></i></div>
 <div id="items"></div>
 <div class="tot"><span>Total</span><span id="total">0 €</span></div>
 <button class="btn" id="checkout">Finalizar compra</button>
@@ -290,8 +288,7 @@ return '<div class="media">'+main(q,a[0])+(a.length>1?'<div class="ths">'+a.map(
 grid=function(){var available=catalogProducts();if(cat!="Todos"&&!available.some(function(q){return q.t==cat})){cat="Todos";chips()}$("#grid").innerHTML=available.filter(function(q){return cat=="Todos"||q.t==cat}).map(function(q){var l=sel[q.id]||20;
 return '<article class="sec" id="m'+q.id+'">'+media(q)+'<div class="det"><h3>'+q.n+'</h3><p>'+q.d+'</p>'+(q.quoteOnly?'<div class="lens"><span class="catalog-note">Preços e comprimentos em breve.</span></div><div class="buy"><div><span class="price">Preço em breve</span><small>100 g · cabelo humano</small></div></div>':'<div class="lens" role="group" aria-label="Comprimento">'+lengths(q).map(function(x){return '<button class="pill" data-len="'+x+'" data-mid="'+q.id+'" aria-pressed="'+(x==l)+'"><span>'+x+'"</span><b>'+pr(q,x)+' €</b></button>'}).join('')+'</div><div class="buy">'+info(q,l)+'<button class="btn" data-add="'+q.id+'">Adicionar</button></div>')+'</div></article>'}).join("")};
 render=function(){var n=0,t=0;cart.forEach(function(i){n+=i.q;t+=i.q*i.p});
-$("#cnt").textContent=n;$("#total").textContent=fmt(t);var left=120-t;
-$("#shipmsg").textContent=left>0?"Faltam "+fmt(left)+" para envio grátis":"Tens envio grátis";$("#bar").style.width=Math.min(100,t/120*100)+"%";
+$("#cnt").textContent=n;$("#total").textContent=fmt(t);
 $("#items").innerHTML=cart.length?cart.map(function(i,k){var q=fq(i.id),a=q?ph(q):[],bg=a.length?'url('+src(q,a[0],a[0].w[0])+') center/cover':'#29292D';return '<div class="it"><div class="sw" style="background:'+bg+'"></div><div><b>'+i.n+'</b><small>'+i.l+'" · 100 g</small><div class="qty"><button data-m="'+k+'" aria-label="Menos">–</button>'+i.q+'<button data-pl="'+k+'" aria-label="Mais">+</button></div></div><b>'+fmt(i.p*i.q)+'</b></div>'}).join(""):'<div class="empty">O carrinho está vazio. Escolhe o teu comprimento na coleção.</div>';
 try{localStorage.setItem("bv3",JSON.stringify(cart))}catch(e){}};
 var lb=document.createElement("div");lb.id="lb";lb.innerHTML="<img alt=''>";document.body.appendChild(lb);
