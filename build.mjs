@@ -6,6 +6,7 @@ const SRC="fotos-originais",OUT="dist",WIDTHS=[800,1600,2400],EXT=/\.(jpe?g|png|
 await rm(OUT,{recursive:true,force:true});
 await mkdir(path.join(OUT,"img"),{recursive:true});
 await copyFile("index.html",path.join(OUT,"index.html"));
+for(const file of ["1.jpg","2.jpg"]){if(existsSync(file))await copyFile(file,path.join(OUT,file));}
 const manifest={};
 if(existsSync(SRC)){
   for(const d of await readdir(SRC,{withFileTypes:true})){
@@ -29,5 +30,7 @@ if(existsSync(SRC)){
     }
   }
 }
+manifest["pixie-curly-mel"]=[{n:1,w:[800]}];
+manifest["kinky-curly"]=[{n:1,w:[800]}];
 await writeFile(path.join(OUT,"fotos.json"),JSON.stringify(manifest));
 console.log("Build concluido.");
