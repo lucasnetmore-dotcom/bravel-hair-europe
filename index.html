@@ -279,7 +279,7 @@ function pr(q,l){if(q.slug=="kinky-curly"){var kp={12:39.90,14:47.90,16:53.90,18
 function fq(i){return P.filter(function(q){return q.id==i})[0]}
 try{cart=JSON.parse(localStorage.getItem("bv3")||"[]")}catch(e){cart=[]}
 function ph(q){return F[q.slug]||[]}
-function src(q,p,w){return "img/"+q.slug+"/"+p.n+"-"+w+".webp"}
+function src(q,p,w){if(q.slug==="pixie-curly-mel")return "1.jpg";if(q.slug==="kinky-curly")return "2.jpg";return "img/"+q.slug+"/"+p.n+"-"+w+".webp"}
 function mid(p){return p.w[Math.min(1,p.w.length-1)]}
 function big(q,p){return src(q,p,p.w[p.w.length-1])}
 function set(q,p){return p.w.map(function(w){return src(q,p,w)+" "+w+"w"}).join(", ")}
