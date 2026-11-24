@@ -6,7 +6,6 @@ const SRC="fotos-originais",OUT="dist",WIDTHS=[800,1600,2400],EXT=/\.(jpe?g|png|
 await rm(OUT,{recursive:true,force:true});
 await mkdir(path.join(OUT,"img"),{recursive:true});
 await copyFile("index.html",path.join(OUT,"index.html"));
-for(const file of ["1.jpg","2.jpg"]){if(existsSync(file))await copyFile(file,path.join(OUT,file));}
 const manifest={};
 if(existsSync(SRC)){
   for(const d of await readdir(SRC,{withFileTypes:true})){
@@ -30,7 +29,20 @@ if(existsSync(SRC)){
     }
   }
 }
-manifest["pixie-curly-mel"]=[{n:1,w:[800]}];
-manifest["kinky-curly"]=[{n:1,w:[800]}];
+// As duas fotografias originais foram enviadas para a raiz de fotos-originais.
+// Mapeia-as para os respetivos produtos e gera WebP otimizado para o catálogo.
+for(const item of [
+  {file:"IMG_7039.PNG",slug:"pixie-curly-mel"},
+  {file:"IMG_7045.PNG",slug:"kinky-curly"}
+]){
+  const input=path.join(SRC,item.file);
+  if(!existsSync(input))continue;
+  const meta=await sharp(input).rotate().metadata();
+  const width=Math.min(800,meta.width);
+  await mkdir(path.join(OUT,"img",item.slug),{recursive:true});
+  await sharp(input).rotate().resize({width,withoutEnlargement:true}).webp({quality:84,effort:5}).toFile(path.join(OUT,"img",item.slug,"1-"+width+".webp"));
+  manifest[item.slug]=[{n:1,w:[width]}];
+  console.log(item.slug,item.file,"->",width);
+}
 await writeFile(path.join(OUT,"fotos.json"),JSON.stringify(manifest));
 console.log("Build concluido.");
